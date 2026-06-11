@@ -1,23 +1,34 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import { useEffect, useState } from "react";
 
 function App() {
+  const [productsData, setProductsData] = useState<any>();
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  const fetchData = async () => {
+    try {
+      const res = await fetch("https://dummyjson.com/products?limit=500");
+
+      setProductsData(res);
+    } catch (e: any) {}
+  };
+
+  const renderPagination = () => {
+    return <></>;
+  };
+
+  const showProductListing = () => {
+    return <div>{productsData?.map((pDatum: any) => pDatum.title)}</div>;
+  };
+
   return (
     <div className="App">
       <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+        <h1>Products</h1>
+        {renderPagination()}
+        {showProductListing()}
       </header>
     </div>
   );
